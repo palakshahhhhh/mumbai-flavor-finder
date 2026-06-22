@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Flavor Finder</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans for that modern, crisp, aesthetic app vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #faf8f5; /* Warm, creamy aesthetic base */
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen">
+
+    <!-- Modern App Header -->
+    <header class="bg-white/80 sticky top-0 z-50 backdrop-blur-xl border-b border-orange-100/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-gradient-to-tr from-rose-500 to-amber-500 p-2 rounded-xl text-white shadow-md shadow-rose-500/20">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-gray-900">Mumbai Flavor Finder</span>
+            </div>
+            <div>
+                <a href="/surprise" class="bg-gray-900 hover:bg-rose-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all duration-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Surprise Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Visual Hero Section (With the aesthetic photo back!) -->
+    <div class="relative h-[360px] flex items-center justify-center overflow-hidden">
+        <!-- High-res aesthetic culinary/cafe image -->
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" 
+             alt="Mumbai Cafe Vibe" 
+             class="absolute inset-0 w-full h-full object-cover">
+        
+        <!-- Deep rich gradient overlay to make sure text pops perfectly while keeping the photo looking rich -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#faf8f5] via-gray-900/40 to-gray-900/60"></div>
+
+        <!-- Hero Content Layer -->
+        <div class="relative z-10 max-w-3xl mx-auto px-4 text-center text-white">
+            <span class="text-[10px] bg-white/20 backdrop-blur-md text-amber-300 font-extrabold tracking-widest uppercase px-3 py-1 rounded-full inline-block mb-3 border border-white/10">
+                <i class="fa-solid fa-map-pin mr-1 text-rose-400"></i> Live Zomato Data Engine
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+                Discover the Absolute Best Food Outlets in <span class="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">Mumbai</span>
+            </h1>
+            <p class="mt-3 text-gray-200 max-w-xl mx-auto text-xs sm:text-sm font-medium opacity-90">
+                Filter through thousands of restaurant listings instantly by neighborhood, cuisine, or budget. Clean engineering meets local culinary flavor.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-20">
+        
+        <!-- Interactive Filter Panel Card (Floating aesthetic layout) -->
+        <div class="bg-white rounded-3xl border border-orange-100/30 shadow-xl shadow-orange-950/[0.03] p-6 sm:p-8 mb-10 backdrop-blur-md -mt-16 mx-2 sm:mx-0">
+            <form method="POST" action="/" class="space-y-6">
+                
+                <!-- Search by Name Bar -->
+                <div class="flex flex-col gap-2">
+                    <label for="search_name" class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-rose-500"></i> Search by Restaurant Name
+                    </label>
+                    <div class="relative">
+                        <input type="text" name="search_name" id="search_name" value="{{ search_name }}" placeholder="Type restaurant name (e.g. Joey's, Starbucks)..." class="w-full bg-gray-50 border border-gray-100 text-gray-800 placeholder-gray-400 py-3 pl-11 pr-4 rounded-xl focus:outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-500/5 transition-all font-medium text-sm">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-400">
+                            <i class="fa-solid fa-store text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Filters Group -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    
+                    <!-- Region Filter -->
+                    <div class="flex flex-col gap-2">
+                        <label for="region" class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Neighborhood
+                        </label>
+                        <div class="relative">
+                            <select name="region" id="region" class="w-full bg-gray-50 border border-gray-100 text-gray-700 py-3 px-4 pr-8 rounded-xl appearance-none focus:outline-none focus:border-rose-400 transition-all font-medium text-sm">
+                                <option value="">All Neighborhoods</option>
+                                {% for region in regions %}
+                                    <option value="{{ region }}" {% if selected_region == region %}selected{% endif %}>{{ region }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuisine Filter -->
+                    <div class="flex flex-col gap-2">
+                        <label for="cuisine" class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-pizza-slice text-amber-500"></i> Cuisine
+                        </label>
+                        <div class="relative">
+                            <select name="cuisine" id="cuisine" class="w-full bg-gray-50 border border-gray-100 text-gray-700 py-3 px-4 pr-8 rounded-xl appearance-none focus:outline-none focus:border-rose-400 transition-all font-medium text-sm">
+                                <option value="">Any Cuisine Preference</option>
+                                {% for cuisine in cuisines %}
+                                    <option value="{{ cuisine }}" {% if selected_cuisine == cuisine %}selected{% endif %}>{{ cuisine }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Max Budget Filter -->
+                    <div class="flex flex-col gap-2">
+                        <label for="max_price" class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> Max Budget (₹)
+                        </label>
+                        <input type="number" name="max_price" id="max_price" value="{{ max_price }}" placeholder="e.g. 800" class="w-full bg-gray-50 border border-gray-100 text-gray-800 placeholder-gray-300 py-2.5 px-4 rounded-xl focus:outline-none focus:border-rose-400 transition-all font-medium text-sm">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-bold rounded-xl text-sm shadow-md shadow-rose-500/10 hover:shadow-lg transition-all flex items-center justify-center gap-2 h-[48px]">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search Outlets
+                    </button>
+                </div>
+
+                <!-- Sorting Radio System Row -->
+                <div class="border-t border-gray-100 pt-4 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sort Results By:</span>
+                    <div class="flex flex-wrap gap-2">
+                        {% for mode, label, icon in [('rating', 'Highest Rating', 'fa-star'), ('votes', 'Popularity', 'fa-fire'), ('price_low', 'Budget: Low to High', 'fa-arrow-down-short-wide'), ('price_high', 'Budget: High to Low', 'fa-arrow-up-wide-short')] %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="sort_by" value="{{ mode }}" class="sr-only peer" {% if sort_by == mode %}checked{% endif %} onchange="this.form.submit()">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-100 bg-gray-50/50 text-gray-500 peer-checked:bg-rose-50 peer-checked:border-rose-200 peer-checked:text-rose-600 transition-all inline-block">
+                                <i class="fa-solid {{ icon }} text-[10px] mr-1"></i> {{ label }}
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Dynamic Results Heading -->
+        <div class="mb-6 flex justify-between items-center px-2 sm:px-0">
+            <h2 class="text-xs font-bold uppercase text-gray-400 tracking-wider flex items-center gap-2">
+                {% if is_initial_load %}
+                    <i class="fa-solid fa-star text-amber-500"></i> Top Curated Outlets
+                {% else %}
+                    <i class="fa-solid fa-list-check text-rose-500"></i> Recommended Matches ({{ results|length }} Found)
+                {% endif %}
+            </h2>
+        </div>
+
+        <!-- Food Cards Grid -->
+        {% if results and results|length > 0 %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for row in results %}
+            <div class="bg-white border border-gray-100/80 rounded-2xl p-5 hover:border-amber-200 hover:shadow-xl hover:shadow-orange-950/[0.02] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="flex justify-between items-start gap-3 mb-2">
+                        <h3 class="font-bold text-gray-800 group-hover:text-rose-500 transition-colors line-clamp-1 text-base tracking-tight">
+                            {{ row['NAME'] }}
+                        </h3>
+                        <span class="flex items-center gap-1 text-xs font-extrabold px-2 py-0.5 rounded-lg shadow-sm bg-amber-50 border border-amber-100 text-amber-700">
+                            ★ {{ row['RATING'] if row['RATING'] else 'N/A' }}
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-gray-400 font-medium mb-3 flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot text-gray-300 text-[10px]"></i> {{ row['REGION'] }}
+                    </p>
+
+                    <!-- Clean Tag Badges -->
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        {% for c in row['CUSINE_CATEGORY'].split(',') %}
+                        <span class="text-[10px] bg-orange-50/40 border border-orange-100/60 font-semibold text-orange-700/80 px-2.5 py-0.5 rounded-md">
+                            {{ c.strip() }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-4 mt-2 flex items-center justify-between text-sm">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Cost for Two</span>
+                        <span class="font-extrabold text-gray-800">₹{{ row['PRICE'] }}</span>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Engagement</span>
+                        <span class="text-xs font-medium text-gray-500"><i class="fa-solid fa-users text-[10px] text-gray-300 mr-1"></i>{{ row['VOTES'] }} votes</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% else %}
+        <!-- Empty Result State -->
+        <div class="text-center py-16 bg-white rounded-2xl border border-gray-100 p-8 max-w-sm mx-auto shadow-sm">
+            <div class="text-gray-300 text-4xl mb-3">
+                <i class="fa-regular fa-face-frown-open"></i>
+            </div>
+            <h3 class="text-sm font-bold text-gray-800 mb-1">No Restaurants Found</h3>
+            <p class="text-xs text-gray-400">Try widening your budget filter parameters or checking your text query spelling!</p>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <!-- Modern Soft Modal Display -->
+    {% if surprise_restaurant %}
+    <div id="surpriseModal" class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white border border-gray-100 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-center">
+            
+            <div class="w-14 h-14 bg-gradient-to-tr from-rose-500 to-amber-500 rounded-2xl text-white flex items-center justify-center mx-auto text-xl shadow-lg shadow-rose-500/10 -mt-12 mb-4">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <span class="text-[9px] bg-rose-50 text-rose-600 border border-rose-100 font-extrabold tracking-widest uppercase px-3 py-1 rounded-full">
+                ✨ Selected Spot ✨
+            </span>
+
+            <h3 class="text-xl font-black text-gray-900 mt-3 tracking-tight">
+                {{ surprise_restaurant['NAME'] }}
+            </h3>
+
+            <p class="text-xs text-gray-400 font-semibold mt-1 mb-4">
+                {{ surprise_restaurant['REGION'] }}
+            </p>
+
+            <div class="bg-gray-50 border border-gray-100 rounded-xl p-3.5 grid grid-cols-3 gap-2 mb-5 text-center">
+                <div>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block">Rating</span>
+                    <span class="font-extrabold text-gray-800 text-sm block mt-0.5">★ {{ surprise_restaurant['RATING'] }}</span>
+                </div>
+                <div class="border-x border-gray-200">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block">Cost (Two)</span>
+                    <span class="font-extrabold text-rose-600 text-sm block mt-0.5">₹{{ surprise_restaurant['PRICE'] }}</span>
+                </div>
+                <div>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 block">Reviews</span>
+                    <span class="font-extrabold text-gray-800 text-sm block mt-0.5">{{ surprise_restaurant['VOTES'] }}</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-1.5 mb-6">
+                {% for c in surprise_restaurant['CUSINE_CATEGORY'].split(',') %}
+                <span class="text-[10px] bg-white border border-gray-200 font-semibold text-gray-500 px-2 py-0.5 rounded-md">
+                    {{ c.strip() }}
+                </span>
+                {% endfor %}
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="w-1/3 bg-gray-100 hover:bg-gray-200 text-gray-500 font-bold text-xs py-3 rounded-xl transition-all">
+                    Close
+                </button>
+                <a href="/surprise" class="w-2/3 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold text-xs py-3 rounded-xl block text-center shadow-md shadow-rose-500/10">
+                    Spin Again!
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function closeModal() {
+            document.getElementById('surpriseModal').classList.add('hidden');
+        }
+    </script>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="mt-24 border-t border-gray-200/60 bg-white py-6 text-center text-xs font-medium text-gray-400">
+        <p>&copy; 2026 Mumbai Flavor Finder &bull; Built with Love</p>
+    </footer>
+
+</body>
+</html>
